@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "909771760929",
+    "project_id": "react-native-assignement",
+    "storage_bucket": "react-native-assignement.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:909771760929:android:f6f92c8a3fba88f9c78a60",
+        "android_client_info": {
+          "package_name": "com.todoapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDTZS22oaVH3LmyPgm7Unhipxo3QeVY_QQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

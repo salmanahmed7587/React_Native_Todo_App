@@ -1,45 +1,31 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+// ============================================================
+// App.tsx – Application entry point
+//
+// Wraps the entire app with:
+//   1. AuthProvider  – provides auth state everywhere
+//   2. TaskProvider  – provides task state everywhere (reads auth state)
+//   3. RootNavigator – renders AuthStack or AppStack based on auth
+// ============================================================
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import React from 'react';
+import { StatusBar } from 'react-native';
+import { AuthProvider } from './src/context/AuthContext';
+import { TaskProvider } from './src/context/TaskContext';
+import RootNavigator from './src/navigation/RootNavigator';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
+const App: React.FC = () => {
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+    <AuthProvider>
+      {/*
+       * TaskProvider must be inside AuthProvider because it reads
+       * AuthContext (via useContext) to know the current userId.
+       */}
+      <TaskProvider>
+        <StatusBar barStyle="light-content" backgroundColor="#0F0F23" />
+        <RootNavigator />
+      </TaskProvider>
+    </AuthProvider>
   );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
+};
 
 export default App;
